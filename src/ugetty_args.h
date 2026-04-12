@@ -29,6 +29,7 @@ struct args {
   bool flow_control;
   bool local_line;
   bool skip_login;
+  bool verbose;
   bool wait_cr;
   bool noissue;
   bool enable_ppp;

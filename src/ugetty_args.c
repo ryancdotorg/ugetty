@@ -42,6 +42,7 @@ void print_usage(void) {
     "  -h               Enable hardware flow control\r\n"
     "  -L               Ignore carrier detect state\r\n"
     "  -n               Do not prompt for username\r\n"
+    "  -v               Verbose mode\r\n"
     "  -w               Wait for CR or LF before prompting for username\r\n"
     "  -i               Don't display issue file\r\n"
     "  -t SEC           Timeout for username prompt\r\n"
@@ -84,6 +85,7 @@ int parse_args(int argc, char *argv[], struct args *args) {
           case 'h': args->flow_control = true; break;
           case 'L': args->local_line = true; break;
           case 'n': args->skip_login = true; break;
+          case 'v': args->verbose = true; break;
           case 'w': args->wait_cr = true; break;
           case 'i': args->noissue = true; break;
 
