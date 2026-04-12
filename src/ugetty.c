@@ -321,14 +321,16 @@ static int readchar(int timeout_ms) {
   strwrite((U)->N[0] != 0 ? (U)->N : "unknown[" #N "]")
 
 static void display_banner(const struct args *args, const struct utsname *uts) {
-  strwrite(
-    "µgetty (built: " __DATE__ " " __TIME__ ")\r\n"
-    "Written by Ryan (they/them) Castellucci - https://rya.nc/\r\n"
-    "Protocols available: Login"
-  );
-  if (args->enable_ssh) { strwrite(" SSH"); }
-  if (args->enable_ppp) { strwrite(" PPP"); }
-  strwrite("\r\n\r\n");
+  if (args->verbose) {
+    strwrite(
+      "µgetty (built: " __DATE__ " " __TIME__ ")\r\n"
+      "Written by Ryan (they/them) Castellucci - https://rya.nc/\r\n"
+      "Protocols available: Login"
+    );
+    if (args->enable_ssh) { strwrite(" SSH"); }
+    if (args->enable_ppp) { strwrite(" PPP"); }
+    strwrite("\r\n\r\n");
+  }
 
   if (args->noissue) { return; }
   // We trust the content of `/etc/issue`.
